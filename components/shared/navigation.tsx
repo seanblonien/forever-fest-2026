@@ -5,10 +5,9 @@ import { StyleProps } from '@/lib';
 const navItems: ({ href: Route; label: string } | null)[] = [
   { label: 'HOME', href: '/' },
   { label: 'OUR STORY', href: '/our-story' },
-  { label: 'SCHEDULE', href: '/schedule' },
-  { label: 'TRAVEL', href: '/travel' },
+  { label: 'THE WEEKEND', href: '/schedule' },
+  { label: 'PHOTOS', href: '/photos' },
   { label: 'REGISTRY', href: '/registry' },
-  { label: 'FAQS', href: '/faqs' },
 ];
 
 export function Navigation({ className = '' }: StyleProps) {
@@ -19,12 +18,12 @@ export function Navigation({ className = '' }: StyleProps) {
         <div className='border-t border-steel-pink pb-1 shadow-[0_0_10px_rgba(184,21,158,0.3)]' />
 
         {/* Navigation links */}
-        <div className='flex justify-between text-steel-pink text-xl px-2 md:px-4 font-league-gothic'>
+        <div className='flex justify-between text-lavender-pink text-lg min-[360px]:text-xl px-2 md:px-4 font-league-gothic'>
           {navItems.map((item) => item
             ? (
                 <Link
                   key={item.label}
-                  className='hover:text-lavender-pink hover:drop-shadow-[0_0_8px_rgba(252,173,231,0.8)]
+                  className='hover:text-white hover:drop-shadow-[0_0_8px_rgba(252,173,231,0.8)]
                            transition-all duration-200 ease-out'
                   href={item.href}
                 >

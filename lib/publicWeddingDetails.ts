@@ -1,10 +1,10 @@
 import { GUEST_DETAILS } from './guestInformation';
 
-export const HOME_DESCRIPTION = 'We\'re getting married! From the dance floor to forever, we would love for you to join us in celebrating our love ❤️';
+export const HOME_DESCRIPTION = 'Thank you for celebrating with us, whether you were on the dance floor in Dallas or cheering us on from afar. We’re so grateful for all the love you sent our way. ❤️';
 
 export const STORY_PARAGRAPHS = [
   'Eva Melendez had just moved back from LA and was looking for a Rave Fam. She had enjoyed attending the Nocturnal EDM festival in Southern California and wanted to find that same energy in Dallas. She went out to Green Light Social, a club in Deep Ellum known for dance music, to check it out. Eva spotted a tall man with an immaculate afro in the crowd and introduced herself to Jordyn Dent. Jordyn was Sean Blonien\'s roommate at the time, and he told her about the ins and outs of the rave scene in Dallas and the pre-game Sean was throwing for the Lights All Night music festival. With an invite, Eva showed up to the pre-game in Sean and Jordyn\'s Uptown apartment and quickly stood out to Sean. He knew everyone at his party except this one gorgeous new girl. After chatting for a bit, Eva left early to get to LAN, but on the way out, Sean and Eva had a small yet memorable interaction in the hallway. Eva knew Sean had the LAN map and was the man with the plan, so she was the one who asked for his number. They hugged and briefly gazed into each other\'s eyes as Sean wore a flirty, big smile. There was a hint of curiosity and romance in the air as Eva exited.',
-  'The night was young, and the interactions at Lights All Night between Sean and Eva sparked a fire that has only grown since. They briefly connected in the world of technology and EDM music. A few weeks later, Sean built the confidence to ask Eva out on a date, and the rest was history. They both discovered their values of having a growth mind set and living life to the fullest amongst many other values and beliefs synced seamlessly. Enjoy our picture story timeline revealing how the connection between these two rave bae\'s progressed. We\'re pleased to have you witness the union of our love ❣️',
+  'The night was young, and the interactions at Lights All Night between Sean and Eva sparked a fire that has only grown since. They briefly connected in the world of technology and EDM music. A few weeks later, Sean built the confidence to ask Eva out on a date, and the rest was history. They both discovered their values of having a growth mind set and living life to the fullest amongst many other values and beliefs synced seamlessly. From that first night at Lights All Night to our very own Forever Fest, here’s how two rave baes found their forever. ❣️',
 ];
 
 export const STORY_TIMELINE = [
@@ -20,7 +20,7 @@ export const STORY_TIMELINE = [
   { date: 'Aug 1st, 2024', label: 'Rave Life! 🕺💃' },
   { date: 'Dec 28th, 2024', label: 'Sean proposes at Lights All Night 2024 💍' },
   { date: 'February 9th, 2025', label: 'Engagement party celebration' },
-  { date: 'October 17th, 2026', label: '➡️ Forever Fest 2026!' },
+  { date: 'October 17th, 2026', label: 'We got married at Forever Fest! 💍' },
 ];
 
 export const HOTEL_DETAILS = [
@@ -72,12 +72,7 @@ export const RSVP_DETAILS = {
 };
 
 export const REGISTRY_DETAILS = {
-  intro: `Your presence is the greatest gift, but if you'd like to give something special, we've
-        made it easy to find the perfect present.`,
-  inPerson: `If you prefer not to shop online/pay fees, in-person gifts at the wedding are absolutely welcome!
-          Cards, letters, or any heartfelt gesture you'd like to share with us on our special day
-          would mean the world to us. 🫶`,
-  mailNote: 'Cards, letters, and mailed gifts are welcome here if that is easiest for you.',
+  intro: 'Thank you for all the love and generosity you’ve shown us as we’ve started married life together. For anyone who’d still like to send a gift, our registry is open. There’s absolutely no expectation. ❤️',
+  mailNote: 'Prefer to send a card or letter? Reach out to either of us for our mailing address.',
   url: 'https://www.myregistry.com/giftlist/forever-fest',
-  mailingAddress: ['Sean & Eva', '9211 Garland Rd APT 3412', 'Dallas, TX 75218'],
 };

@@ -4,8 +4,6 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Footer } from '@/components/shared/footer';
 import { Header } from '@/components/shared/header';
 import { Navigation } from '@/components/shared/navigation';
-import { WeddingChat } from '@/components/shared/wedding-chat';
-import { chatEnabled } from '@/lib/chat/config';
 import { ThemeProvider } from '@/components/theme-provider';
 import { cn, OPEN_GRAPH_DEFAULTS, PUBLIC_SITE_BASE_URL } from '@/lib';
 import type { Metadata } from 'next';
@@ -28,7 +26,7 @@ const cursiveFont = AlexBrush({
 
 export const metadata: Metadata = {
   title: 'Forever Fest 2026 - Sean & Eva\'s Wedding',
-  description: 'Join Sean Blonien & Eva Melendez as they celebrate their love and lifelong marriage together at Forever Fest 2026!',
+  description: OPEN_GRAPH_DEFAULTS.description,
   keywords: [
     'Forever Fest 2026',
     'Sean Blonien and Eva Melendez wedding',
@@ -60,8 +58,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Forever Fest 2026 - Sean & Eva\'s Wedding',
-    description: 'Join Sean Blonien & Eva Melendez as they celebrate their love and lifelong marriage together at Forever Fest 2026!',
-    images: ['/sean_and_eva_banner_photo.webp'],
+    description: OPEN_GRAPH_DEFAULTS.description,
+    images: OPEN_GRAPH_DEFAULTS.images,
   },
   robots: {
     // eslint-disable-next-line @typescript-eslint/naming-convention -- library api
@@ -103,7 +101,6 @@ function RootLayout({ children }: ChildrenProps) {
             </main>
 
             <Footer />
-            <WeddingChat enabled={chatEnabled()} />
             <Analytics />
             <SpeedInsights />
           </div>

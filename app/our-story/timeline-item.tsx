@@ -1,15 +1,13 @@
 'use client';
 
-import { Route } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import Zoom from 'react-medium-image-zoom';
+import type { StaticImageData } from 'next/image';
 import 'react-medium-image-zoom/dist/styles.css';
 import '@/styles/zoom-custom.css';
 
 export type TimelineItemData = {
   date: string;
-  dateLink?: Route;
   id: number;
   isGrid?: boolean;
   label: string;
@@ -17,7 +15,7 @@ export type TimelineItemData = {
     alt: string;
     id: number;
     isPriority?: boolean;
-    src: string;
+    src: StaticImageData | string;
   }[];
 };
 
@@ -26,6 +24,7 @@ type Props = {
 };
 
 export function TimelineItem({ item }: Props) {
+  const dimensions = item.isGrid ? { height: 200, width: 300 } : { height: 400, width: 600 };
   const headingContent = (
     <div className='mb-4'>
       <h2 className='text-2xl font-alex-brush mb-1 transition-transform duration-300 hover:scale-[1.2] origin-left'>
@@ -44,17 +43,7 @@ export function TimelineItem({ item }: Props) {
       </div>
 
       <div className='ml-4'>
-        {item.dateLink
-          ? (
-              <Link
-                aria-label={`${item.date} - ${item.label}`}
-                className='block hover:opacity-80 transition-opacity duration-200'
-                href={item.dateLink}
-              >
-                {headingContent}
-              </Link>
-            )
-          : headingContent}
+        {headingContent}
 
         {(item.photos?.length ?? 0) > 0 && (
           <div className={item.isGrid ? 'columns-2 gap-4' : 'space-y-4'}>
@@ -67,7 +56,7 @@ export function TimelineItem({ item }: Props) {
                 <Image
                   alt={photo.alt}
                   className={`rounded-lg min-w-full ${item.isGrid ? 'mb-4' : ''}`}
-                  height={item.isGrid ? 200 : 400}
+                  {...(typeof photo.src === 'string' ? dimensions : {})}
                   priority={photo.isPriority ?? false}
                   sizes='(max-width: 768px) 90vw, (max-width: 1200px) 80vw'
                   src={photo.src}
@@ -76,7 +65,6 @@ export function TimelineItem({ item }: Props) {
                     display: 'block',
                     maxWidth: '100%',
                   }}
-                  width={item.isGrid ? 300 : 600}
                 />
               </Zoom>
             ))}

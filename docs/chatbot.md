@@ -1,5 +1,7 @@
 # Forever Fest Help
 
+> Historical reference. The post-wedding site no longer includes the launcher or API route. These setup instructions describe the pre-wedding version.
+
 The site-wide floating Forever Fest Help uses the direct OpenAI Responses API (`gpt-6-luna`, reasoning off, `store:true`, no tools, no retries). Responses are stored for review in the OpenAI dashboard. Request metadata includes `app: forever-fest` and `environment: production`, `preview` or `development`, using `VERCEL_ENV` when present and the deployed/local runtime otherwise. Only published wedding content enters its server-owned corpus. No guest list or RSVP importer is accessed.
 
 ## Guest interface and history

@@ -1,4 +1,4 @@
-import { CalendarCheck, CircleHelp, MapPin } from 'lucide-react';
+import { Gift, Heart, Music } from 'lucide-react';
 import Link from 'next/link';
 import type { Route } from 'next';
 
@@ -44,20 +44,20 @@ export function QuickActions() {
         <ActionCard
           description='Welcome party & wedding day'
           href='/schedule'
-          icon={<CalendarCheck className='w-12 h-12 text-white' />}
-          label='Schedule'
+          icon={<Music className='w-12 h-12 text-white' />}
+          label='The Weekend'
         />
         <ActionCard
-          description='Venue, parking & hotels'
-          href='/travel'
-          icon={<MapPin className='w-12 h-12 text-white' />}
-          label='Travel & Venue'
+          description='How we met'
+          href='/our-story'
+          icon={<Heart className='w-12 h-12 text-white' />}
+          label='Our Story'
         />
         <ActionCard
-          description='Dress code, drinks & more'
-          href='/faqs'
-          icon={<CircleHelp className='w-12 h-12 text-white' />}
-          label='FAQs'
+          description='Gifts for the newlyweds'
+          href='/registry'
+          icon={<Gift className='w-12 h-12 text-white' />}
+          label='Registry'
         />
       </div>
     </div>
