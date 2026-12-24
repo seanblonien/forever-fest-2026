@@ -21,17 +21,8 @@
   background-color: rgba(255, 255, 255, 0.2) !important;
 }
 
-/* Custom image styling in zoom - allow proper scaling */
+/* Leave image dimensions and positioning to the zoom dialog. */
 [data-rmiz-modal]:not(.welcome-party-zoom) [data-rmiz-modal-img] {
   border-radius: 8px !important;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2) !important;
-  /* Remove size constraints to allow proper scaling */
-  max-width: calc(100vw - 16px) !important;
-  max-height: calc(96vh - 16px) !important;
-  width: auto !important;
-  height: auto !important;
-  object-fit: contain !important;
-  margin: 8px !important;
 }
-
-/* Minimal custom styling to avoid conflicts */

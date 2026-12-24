@@ -15,11 +15,8 @@ function NotFound() {
           {'Oops! You\'ve wandered off the dance floor! 💃🕺'}
         </p>
         <p className='mb-4'>
-          Looks like you took a wrong turn on your way to Forever Fest 2026.
-          This page is more lost than Sean drunk at a festival!
-        </p>
-        <p className='mb-6'>
-          {'Don\'t worry though - the party is still happening, and you\'re still invited! Let\'s get you back to where the magic happens.'}
+          Forever Fest wrapped up on October 17, 2026. Head home to find our wedding photos and
+          story.
         </p>
         <Link
           className='inline-flex items-center justify-center gap-3 bg-white/20 hover:bg-white/30 transition-colors duration-200 rounded-lg p-6 group text-xl font-league-gothic'

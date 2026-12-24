@@ -1,153 +1,67 @@
-import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
-import { WelcomePartyInvitation } from '@/components/shared/welcome-party-invitation';
+import { WEDDING_PHOTOS } from '@/lib/weddingPhotos';
+import { WeddingPhoto } from '@/components/shared/wedding-photo';
 import { createPageMetadata } from '@/lib';
-import { scheduleDays, welcomeParty } from '@/lib/scheduleData';
-import type { Metadata } from 'next';
-import type { ScheduleDay } from '@/lib/scheduleData';
 
-export const metadata: Metadata = createPageMetadata({
-  title: 'Forever Fest 2026 - Schedule',
-  description: 'View the schedule of events for Forever Fest 2026 - Sean & Eva\'s Wedding celebration.',
+export const metadata = createPageMetadata({
+  path: '/schedule',
+  title: 'Forever Fest 2026 - The Weekend',
+  description: 'A look back at our welcome party at State & Allen and our wedding at DEC on Dragon in Dallas, October 16–17, 2026.',
 });
 
-const LINK_STYLE = 'inline-flex min-h-11 items-center rounded-lg text-sm text-lavender-pink underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender-pink';
-
-function ParkingDetails({ parking }: { parking: NonNullable<ScheduleDay['parking']> }) {
+export default function WeekendPage() {
   return (
-    <details className='group mt-5 border-t border-white/15'>
-      <summary className='flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-white transition-colors hover:text-lavender-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender-pink [&::-webkit-details-marker]:hidden'>
-        Parking at State & Allen
-        <ChevronDown
-          aria-hidden='true'
-          className='size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none'
-        />
-      </summary>
-      <div className='pb-1'>
-        <p className='text-sm leading-relaxed text-white/75'>{parking.description}</p>
-        <a
-          aria-label='View venue parking directions (opens in new tab)'
-          className={LINK_STYLE}
-          href={parking.directionsUrl}
-          rel='noopener noreferrer'
-          target='_blank'
-        >
-          Venue parking directions
-        </a>
-      </div>
-    </details>
-  );
-}
-
-function EventTimeline({ events }: { events: ScheduleDay['events'] }) {
-  return (
-    <ol className='mt-6'>
-      {events.map((event) => (
-        <li
-          key={`${event.startTime}-${event.title}`}
-          className='group grid grid-cols-[5.25rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr] sm:gap-5'
-        >
-          <div className='pt-0.5 tabular-nums'>
-            <p className='font-league-gothic text-xl text-lavender-pink sm:text-2xl'>
-              {event.startTime}
-            </p>
-            {event.endTime && (
-              <p className='mt-0.5 text-xs text-white/65'>
-                until
-                {' '}
-                {event.endTime}
-              </p>
-            )}
+    <div className='w-full max-w-150 mx-auto text-center text-white pt-6 pb-12 px-5'>
+      <h1 className='text-5xl md:text-6xl font-league-gothic'>The Weekend</h1>
+      <p className='text-3xl md:text-4xl font-alex-brush text-papaya-whip mt-3 mb-8'>October 16–17, 2026</p>
+      <div className='space-y-6 text-lg leading-relaxed'>
+        <section className='bg-penn-blue/40 rounded-lg p-6' id='welcome-party'>
+          <p className='text-lavender-pink font-league-gothic text-xl'>FRIDAY · OCTOBER 16</p>
+          <h2 className='text-4xl font-league-gothic mb-3'>Welcome Party</h2>
+          <p>
+            We kicked off the weekend at State &amp; Allen Kitchen + Bar. It was our chance to
+            catch up with friends and family before the big day.
+          </p>
+        </section>
+        <section className='bg-penn-blue/40 rounded-lg p-6' id='wedding-day'>
+          <p className='text-lavender-pink font-league-gothic text-xl'>SATURDAY · OCTOBER 17</p>
+          <h2 className='text-4xl font-league-gothic mb-3'>Wedding Day</h2>
+          <div className='grid grid-cols-2 gap-3 my-5'>
+            <WeddingPhoto {...WEDDING_PHOTOS.aisle} />
+            <WeddingPhoto {...WEDDING_PHOTOS.flowers} />
           </div>
-          <div className='relative border-l border-white/20 pb-6 pl-5 group-last:pb-0'>
-            <span aria-hidden='true' className='absolute -left-1 top-2 size-2 rounded-full bg-lavender-pink' />
-            <h3 className='font-league-gothic text-2xl text-white'>{event.title}</h3>
-            {event.description && (
-              <p className='mt-1 text-sm leading-relaxed text-white/75'>{event.description}</p>
-            )}
+          <p>
+            We said “I do” on the rooftop at DEC on Dragon, with the Dallas skyline behind
+            us and a disco ball hanging over the aisle.
+          </p>
+          <div className='my-5'>
+            <WeddingPhoto {...WEDDING_PHOTOS.ceremony} />
           </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function ScheduleDayCard({ day }: { day: ScheduleDay }) {
-  const isWelcomeParty = day.id === welcomeParty.id;
-
-  return (
-    <section
-      aria-labelledby={`${day.id}-heading`}
-      className='scroll-mt-6 rounded-2xl border border-white/15 bg-penn-blue/70 p-5 text-left shadow-lg shadow-penn-blue/10 sm:p-8'
-      id={day.id}
-    >
-      <h2 className='font-league-gothic text-4xl tracking-wide text-white' id={`${day.id}-heading`}>
-        {day.title}
-      </h2>
-
-      {isWelcomeParty && <WelcomePartyInvitation />}
-
-      <div className={isWelcomeParty ? 'mt-6' : 'mt-3'}>
-        <p className='text-sm font-medium leading-relaxed text-lavender-pink'>
-          {day.date}
-          {day.time && (
-            <>
-              {' · '}
-              <span className='whitespace-nowrap'>{day.time}</span>
-            </>
-          )}
-        </p>
-        {day.venue && (
-          <div className='mt-3'>
-            <p className='font-medium text-white'>{day.venue.name}</p>
-            <p className='mt-1 text-sm text-white/70'>{day.venue.address}</p>
-            {day.venue.directionsUrl
-              ? (
-                  <a
-                    aria-label={`Get directions to ${day.venue.name} (opens in new tab)`}
-                    className={LINK_STYLE}
-                    href={day.venue.directionsUrl}
-                    rel='noopener noreferrer'
-                    target='_blank'
-                  >
-                    Get directions
-                  </a>
-                )
-              : (
-                  <Link className={LINK_STYLE} href='/travel'>Venue & travel info</Link>
-                )}
+          <p>
+            By dinner, the rooftop was lit up with strings of lights. Eva traded her long
+            gown for a short dress and we took the dance floor together.
+          </p>
+          <div className='my-5 space-y-3'>
+            <WeddingPhoto {...WEDDING_PHOTOS.table} />
+            <WeddingPhoto {...WEDDING_PHOTOS.dance} />
+            <WeddingPhoto {...WEDDING_PHOTOS.exit} />
           </div>
-        )}
-        {day.attendance && <p className='mt-3 text-sm leading-relaxed text-white'>{day.attendance}</p>}
-        {day.description && <p className='mt-2 text-sm leading-relaxed text-white/75'>{day.description}</p>}
-      </div>
-
-      {day.parking && <ParkingDetails parking={day.parking} />}
-      {day.events.length > 0 && <EventTimeline events={day.events} />}
-    </section>
-  );
-}
-
-export default function SchedulePage() {
-  return (
-    <div className='mx-auto w-full max-w-160 px-4 pt-8 pb-16 text-white sm:px-5'>
-      <header className='mb-8 text-center'>
-        <p className='text-xs font-medium tracking-widest text-lavender-pink uppercase'>October 16–17, 2026</p>
-        <h1 className='mt-2 font-league-gothic text-5xl sm:text-6xl'>Schedule</h1>
-        <nav aria-label='Jump to an event' className='mt-5 flex flex-wrap justify-center gap-2'>
-          {scheduleDays.map((day) => (
-            <a
-              key={day.id}
-              className='inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-4 text-sm transition-colors hover:border-lavender-pink hover:text-lavender-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender-pink'
-              href={`#${day.id}`}
-            >
-              {day.id === welcomeParty.id ? 'Welcome Party' : day.title}
-            </a>
-          ))}
-        </nav>
-      </header>
-      <div className='space-y-6'>
-        {scheduleDays.map((day) => <ScheduleDayCard key={day.id} day={day} />)}
+          <p>
+            Our friends and family lit the way out with glow sticks.
+          </p>
+        </section>
+        <section className='px-2 py-3'>
+          <h2 className='text-4xl font-league-gothic mb-3'>Why Forever Fest?</h2>
+          <p>
+            We met at a Lights All Night pregame in 2022. Two years later, Sean proposed at the
+            same festival. When it came time to get married, we wanted a festival of our own.
+          </p>
+          <p className='mt-4'>The “forever” was our promise to each other. The “fest” was our way of sharing what we love about dance music and the community around it. Ravers call it PLUR.</p>
+          <p className='my-6 font-alex-brush text-3xl md:text-4xl text-papaya-whip'>Peace, Love, Unity &amp; Respect</p>
+          <Link className='underline underline-offset-4' href='/our-story'>Read our story</Link>
+          {' · '}
+          <Link className='underline underline-offset-4' href='/photos'>See the photos</Link>
+        </section>
       </div>
     </div>
   );

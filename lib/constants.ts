@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const PUBLIC_SITE_BASE_URL = 'https://foreverfest.wedding';
 
 const OG_IMAGE = {
-  url: '/sean_and_eva_banner_photo.webp',
+  url: '/wedding/share.jpg',
   width: 1200,
   height: 630,
   alt: 'Sean Blonien & Eva Melendez - Forever Fest 2026 Wedding',
@@ -11,7 +11,7 @@ const OG_IMAGE = {
 
 export const OPEN_GRAPH_DEFAULTS = {
   title: 'Forever Fest 2026 - Sean & Eva\'s Wedding',
-  description: 'Join Sean Blonien & Eva Melendez as they celebrate their love and lifelong marriage together at Forever Fest 2026!',
+  description: 'Sean and Eva got married on October 17, 2026, in Dallas, Texas. Relive Forever Fest through our story and photographs from the weekend.',
   url: PUBLIC_SITE_BASE_URL,
   siteName: 'Forever Fest 2026',
   images: [OG_IMAGE],
@@ -19,11 +19,20 @@ export const OPEN_GRAPH_DEFAULTS = {
   type: 'website',
 };
 
-export const createPageMetadata = (options: { description: string; title: string }): Metadata =>
+type PageMetadata = {
+  description: string;
+  path: string;
+  title: string;
+};
+
+export const createPageMetadata = ({ path, ...options }: PageMetadata): Metadata =>
   ({
     ...options,
+    alternates: { canonical: path },
+    twitter: { card: 'summary_large_image', ...options, images: [OG_IMAGE] },
     openGraph: {
       ...OPEN_GRAPH_DEFAULTS,
+      url: path,
       ...options,
     },
   });

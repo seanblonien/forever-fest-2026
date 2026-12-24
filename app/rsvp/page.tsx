@@ -1,72 +1,24 @@
-import { ArrowRight, Calendar } from 'lucide-react';
-import { RSVP_DETAILS } from '@/lib/publicWeddingDetails';
-import type { Metadata } from 'next';
+import Link from 'next/link';
 import { createPageMetadata } from '@/lib';
 
-export const metadata: Metadata = createPageMetadata({
-  title: 'Forever Fest 2026 - RSVP',
-  description: 'RSVPs for Forever Fest 2026 - Sean & Eva\'s Wedding closed September 20, 2026. Reach out to us if you still need to respond.',
-});
+export const metadata = {
+  ...createPageMetadata({
+    path: '/rsvp',
+    title: 'Forever Fest 2026 - Thank You',
+    description: 'Forever Fest has concluded. Thank you for celebrating with us!',
+  }),
+  robots: 'noindex',
+};
 
-function RsvpPage() {
+export default function RsvpPage() {
   return (
-    <div className='w-full max-w-150 mx-auto text-center text-white pt-6 pb-12 px-2 md:px-0'>
-      <h1 className='text-4xl md:text-6xl mb-8 font-league-gothic'>RSVP</h1>
-      <div className='space-y-8 text-lg md:text-xl'>
-        <div className='rounded-2xl border border-white/20 bg-white/10 p-6 md:p-8'>
-          <h2 className='mb-3 text-3xl font-league-gothic'>{RSVP_DETAILS.status}</h2>
-          <p>
-            Our RSVP deadline was
-            {' '}
-            <strong>{RSVP_DETAILS.deadline}</strong>
-            . Thank you to everyone who has already responded!
-          </p>
-          <p className='mt-4'>
-            {RSVP_DETAILS.contact}
-          </p>
-        </div>
-
-        <div className='rounded-lg bg-white/10 p-6 text-left text-base md:text-lg space-y-6'>
-          <div className='rounded-lg border-l-4 border-purple-300 bg-white/10 p-4'>
-            <p className='mb-2 font-semibold'>✏️ Need to change your response?</p>
-            <p>
-              Search your email for
-              {' '}
-              <strong>
-                &quot;
-                {RSVP_DETAILS.confirmationSubject}
-                &quot;
-              </strong>
-              {' '}
-              and use the edit link in that email.
-            </p>
-          </div>
-          <div className='rounded-lg border-l-4 border-blue-300 bg-white/10 p-4'>
-            <p className='mb-2 font-semibold'>👥 Guest list</p>
-            <p>
-              {RSVP_DETAILS.guestList}
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <p className='mb-3 text-sm text-white/75'>
-            {RSVP_DETAILS.formInstructions}
-          </p>
-          <a
-            aria-label='Open the RSVP form (opens in a new tab)'
-            className='inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-lavender-pink/60 px-5 py-2 font-league-gothic text-xl text-lavender-pink transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender-pink'
-            href='/rsvp-form'
-            rel='noopener noreferrer'
-            target='_blank'
-          >
-            <Calendar aria-hidden='true' className='size-5' />
-            <span>Open RSVP form</span>
-            <ArrowRight aria-hidden='true' className='size-4' />
-          </a>
-        </div>
+    <div className='max-w-150 mx-auto text-center text-white py-12 px-5'>
+      <h1 className='text-5xl md:text-6xl font-league-gothic'>Forever Fest has concluded!</h1>
+      <p className='my-6 text-lg'>We got married on October 17, 2026. We no longer need your RSVP or address. Thank you for making our weekend so special!</p>
+      <div className='flex justify-center gap-6 font-league-gothic text-2xl underline underline-offset-4'>
+        <Link href='/schedule'>Relive the Weekend</Link>
+        <Link href='/photos'>View Photos</Link>
       </div>
     </div>
   );
 }
-export default RsvpPage;

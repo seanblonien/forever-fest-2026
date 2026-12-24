@@ -3,7 +3,7 @@
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/sean-bloniens-projects/forever-fest-2026)
 [![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev)
 
-Sean & Eva's wedding website for Forever Fest 2026, featuring RSVP functionality, travel information, our story, and more.
+Sean & Eva's wedding website for Forever Fest 2026, featuring our story, a look back at the weekend, guest photos and our registry.
 
 ## Tech Stack
 
@@ -39,8 +39,7 @@ pnpm build
 Fresh Linux machines may need `pnpm agent:setup --with-deps` for Chromium's system
 libraries. No application secrets are needed. Builds require access to Google Fonts.
 
-The [Forever Fest Help guide](docs/chatbot.md) covers the floating chatbot, browser-local
-history, server configuration, limits, and shutdown.
+The wedding chatbot and its API route have been retired. The [Forever Fest Help guide](docs/chatbot.md) documents the former service for reference.
 
 ## Working with agents
 

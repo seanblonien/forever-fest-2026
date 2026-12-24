@@ -1,7 +1,5 @@
-import { CalendarEmbedDynamic } from '@/components/shared/calendar-embed-dynamic';
 import {
   CitySkyline,
-  CountdownTimer,
   Description,
   EventDetails,
   MainTitle,
@@ -16,8 +14,6 @@ function HomePage() {
 
       <EventDetails />
       <Description />
-      <CountdownTimer />
-      <CalendarEmbedDynamic isShowTitle />
       <QuickActions />
     </>
   );

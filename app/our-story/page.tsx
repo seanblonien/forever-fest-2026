@@ -1,9 +1,12 @@
-import { Metadata } from 'next';
+import Link from 'next/link';
+import { WEDDING_PHOTOS } from '@/lib/weddingPhotos';
+import type { Metadata } from 'next';
 import { STORY_PARAGRAPHS, STORY_TIMELINE } from '@/lib/publicWeddingDetails';
 import { createPageMetadata } from '@/lib';
 import { TimelineItem, TimelineItemData } from './timeline-item';
 
 export const metadata: Metadata = createPageMetadata({
+  path: '/our-story',
   title: 'Forever Fest 2026 - Our Story',
   description: 'The story of how Eva Melendez and Sean Blonien met, fell in love, and created Forever Fest 2026.',
 });
@@ -108,7 +111,11 @@ const timelineData: TimelineItemData[] = [
   {
     id: 13,
     ...STORY_TIMELINE[12],
-    dateLink: '/faqs#when-is-the-wedding',
+    photos: [
+      { id: 25, ...WEDDING_PHOTOS.cheers },
+      { id: 26, ...WEDDING_PHOTOS.veil },
+      { id: 27, ...WEDDING_PHOTOS.dance },
+    ],
   },
 ];
 
@@ -138,6 +145,15 @@ function OurStoryPage() {
           {timelineData.map((item) => (
             <TimelineItem key={item.id} item={item} />
           ))}
+        </div>
+        <div className='ml-4 max-w-110'>
+          <p className='text-papaya-whip leading-relaxed'>
+            Nearly four years after that first hug in the hallway, we brought our friends and
+            families together in Dallas for a festival of our own.
+          </p>
+          <Link className='inline-block mt-4 rounded-full bg-papaya-whip px-6 py-2 text-penn-blue font-league-gothic text-2xl hover:bg-white' href='/photos'>
+            View Wedding Photos
+          </Link>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import bannerPhoto from '@/public/sean_and_eva_banner_photo.webp';
+import { WEDDING_PHOTOS } from '@/lib/weddingPhotos';
 import { DiscoBallsSvg } from '@/components/svgs/disco-balls-svg';
 import { TitleSvg } from '@/components/svgs';
 
@@ -11,12 +11,12 @@ export function MainTitle() {
         {/* Couple Photo - Middle layer */}
         <div className='relative z-10 pt-14 md:pt-24'>
           <Image
-            alt='Sean Blonien and Eva Melendez - Forever Fest 2026'
-            className='rounded-lg w-48 sm:w-56 md:w-64 h-auto'
+            alt={WEDDING_PHOTOS.skyline.alt}
+            className='rounded-full ring-2 ring-lavender-pink/70 shadow-xl w-48 sm:w-56 md:w-64 h-auto'
             fetchPriority='high'
             placeholder='blur'
             sizes='(max-width: 640px) 192px, (max-width: 768px) 224px, 256px'
-            src={bannerPhoto}
+            src={WEDDING_PHOTOS.skyline.src}
           />
         </div>
 

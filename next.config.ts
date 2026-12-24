@@ -16,16 +16,10 @@ const nextConfig: NextConfig = {
   // cacheComponents: true,
   redirects() {
     return [
-      {
-        source: '/address',
-        destination: 'https://form.jotform.com/251896494421062',
-        permanent: true,
-      },
-      {
-        source: '/rsvp-form',
-        destination: 'https://form.jotform.com/253148903936161',
-        permanent: true,
-      },
+      { source: '/travel', destination: '/schedule#wedding-day', permanent: false },
+      { source: '/faqs', destination: '/schedule', permanent: false },
+      { source: '/address', destination: '/rsvp', permanent: false },
+      { source: '/rsvp-form', destination: '/rsvp', permanent: false },
     ];
   },
   headers() {
